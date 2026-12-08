@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, Search, UserRound, X } from 'lucide-react'
+import { Icons } from '../icons'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -27,10 +27,10 @@ export function Navbar() {
         {links.map(([label, path]) => <NavLink key={path} to={path} className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}
       </nav>
       <div className="nav-actions">
-        <Link to="/projects" aria-label="Search projects"><Search size={18}/></Link>
-        <Link to="/contact" className="nav-contact">Start a project <ArrowUpRight size={16}/></Link>
-        <button className="icon-button" aria-label="Account"><UserRound size={19}/></button>
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button>
+        <Link to="/projects" aria-label="Search projects"><Icons.search size={18}/></Link>
+        <Link to="/contact" className="nav-contact">Start a project <Icons.arrowUpRight size={16}/></Link>
+        <button className="icon-button" aria-label="Account"><Icons.user size={19}/></button>
+        <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <Icons.close/> : <Icons.menu/>}</button>
       </div>
       {open && <nav className="mobile-menu">{links.map(([label,path]) => <Link key={path} to={path}>{label}</Link>)}</nav>}
     </header>

@@ -1,0 +1,48 @@
+@media(max-width:767px){
+  body{font-size:13px}
+  .navbar{height:72px}
+  .navbar.scrolled{height:68px}
+  .brand span{font-size:17px}
+  .brand small{font-size:6.5px}
+  .hero-content h1{letter-spacing:-.055em}
+  .hero-actions .button{min-height:50px}
+  .section-heading h2,.split-copy h2{letter-spacing:-.045em}
+  .page-header h1{letter-spacing:-.045em}
+  .footer-main p,.footer-main a,.footer-main div>span{line-height:1.6}
+}
+
+@media(max-width:1023px){
+  .navbar{padding:0 24px}
+  .nav-links{display:none}
+  .nav-contact{display:none}
+  .menu-button{display:block}
+  .mobile-menu{display:flex;position:absolute;top:68px;left:0;right:0;background:var(--surface);color:var(--ink);padding:20px 24px;flex-direction:column;gap:18px}
+  .hero-content{left:24px}
+  .hero-content h1{font-size:64px}
+  .section{padding:90px 24px}
+  .stats{padding:40px 24px}
+  .featured-grid{grid-template-columns:1fr 1fr;grid-template-rows:420px 420px}
+  .featured-card-1{grid-column:1;grid-row:1/3}
+  .featured-card-4{grid-column:2;grid-row:1/3}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .ongoing-grid{grid-template-columns:1fr 1fr}
+  .split-section{gap:35px}
+  .split-image img{height:520px}
+  .services-list a{grid-template-columns:50px 220px 1fr 25px}
+  .brochure-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-main{padding:60px 24px}
+  .filter-bar,.search-sort,.project-count,.project-grid,.detail-intro,.gallery-section,.related-section,.about-story,.service-details,.contact-layout{padding-left:24px;padding-right:24px}
+  .project-grid{grid-template-columns:repeat(2,1fr)}
+  .category-tabs{overflow-x:auto}
+  .filter-drawer{display:block;position:fixed;z-index:80;right:0;top:0;bottom:0;width:320px;background:var(--surface);padding:40px 25px}
+  .drawer-close{position:absolute;right:20px;top:20px;border:0;background:transparent}
+  .filter-drawer label{display:flex;flex-direction:column;margin-top:20px}
+  .filter-drawer select{border:1px solid var(--border);padding:12px;margin-top:8px}
+  .filter-toggle{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);padding:10px}
+  .detail-intro{grid-template-columns:1fr}
+  .locked-section{margin-left:24px;margin-right:24px}
+  .locked-copy{padding-left:35px}
+  .contact-layout{grid-template-columns:.8fr 1.2fr}
+  .brochure-intro{padding:0 24px}
+  .brochure-grid{margin-left:24px;margin-right:24px}
+}

@@ -1,0 +1,81 @@
+/* Editorial refinement */
+body{letter-spacing:-0.01em}
+::selection{background:#96785E;color:white}
+.navbar{height:84px}
+.navbar.scrolled{height:68px}
+.brand span{font-family:var(--serif);font-size:17px;letter-spacing:.08em}
+.brand small{letter-spacing:.19em}
+.nav-links{gap:34px}
+.nav-links a{position:relative;font-size:12px}
+.nav-links a.active{border:0}
+.nav-links a.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
+.nav-contact{height:38px;padding:0 14px;border:1px solid currentColor}
+.hero{height:calc(100vh - 12px);max-height:860px;min-height:680px}
+.hero-image{object-position:center 58%;transform:scale(1.01)}
+.hero-overlay{background:linear-gradient(90deg,rgba(22,22,19,.68) 0%,rgba(22,22,19,.18) 62%,rgba(22,22,19,.12) 100%),linear-gradient(0deg,rgba(22,22,19,.5),transparent 42%)}
+.hero-content{bottom:94px;max-width:700px}
+.hero-kicker{display:flex;align-items:center;gap:12px}
+.hero-kicker:before{content:"";width:38px;height:1px;background:currentColor}
+.hero-content h1{font-size:clamp(68px,6.2vw,98px);letter-spacing:-.035em;line-height:.88;max-width:760px;text-wrap:balance}
+.hero-content h1 em{display:inline-block;color:#E4D3C1}
+.hero-content p{max-width:470px;font-size:15px}
+.hero-actions .button{border-radius:0;min-height:52px;padding:0 22px}
+.hero-index{position:absolute;right:max(44px,calc((100% - 1232px)/2));top:130px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-transform:uppercase;letter-spacing:.15em;font-size:9px}
+.hero-index strong{font-family:var(--serif);font-size:16px;letter-spacing:.04em}
+.hero-caption{position:absolute;right:max(44px,calc((100% - 1232px)/2));bottom:72px;width:180px;border-left:1px solid rgba(255,255,255,.55);padding-left:18px}
+.hero-caption span,.hero-caption p{display:block;margin:0;font-size:10px}
+.hero-caption p{margin-top:6px;color:rgba(255,255,255,.65)}
+.stats{min-height:142px;align-items:center}
+.stats strong{font-size:42px;letter-spacing:-.03em}
+.stats span{font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.section-heading h2{letter-spacing:-.035em}
+.featured-grid{gap:20px}
+.featured-card .image-wrap{background:#ddd8cf}
+.project-meta h3,.ongoing-card h3,.related-grid h3{letter-spacing:-.02em}
+.card-arrow{border-radius:0;width:40px;height:40px;transition:.25s}
+.featured-card a:hover .card-arrow{background:var(--ink);color:white}
+.category-card a:after{background:linear-gradient(0deg,rgba(20,20,18,.76),rgba(20,20,18,.03) 75%)}
+.category-card img{filter:saturate(.78)}
+.category-card h3{font-size:24px}
+.ongoing-card .image-wrap{background:#dedad3}
+.status-label{border:1px solid var(--border);padding:7px 9px}
+.progress-row>div{height:1px}
+.split-image:before{content:"";position:absolute;z-index:-1;left:-18px;top:-18px;width:38%;height:38%;border-top:1px solid var(--accent);border-left:1px solid var(--accent)}
+.split-image span{border-radius:0}
+.brochure-section{padding-top:120px;padding-bottom:120px}
+.brochure-card{padding:10px 10px 18px;transition:transform .35s,box-shadow .35s}
+.brochure-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(37,37,34,.07)}
+.brochure-card>div:first-child{height:350px}
+.brochure-card>div:first-child:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(20,20,18,.28))}
+.testimonial-grid blockquote{border-top:2px solid var(--ink);border-left:0;border-right:0;border-bottom:0;padding:32px 18px}
+.contact-banner{border-top:1px solid rgba(255,255,255,.08)}
+.project-grid{row-gap:70px}
+.project-card .image-wrap{background:#ddd8cf}
+.project-card-1 .image-wrap,.project-card-4 .image-wrap{height:470px}
+.project-card-2 .image-wrap{height:540px}
+.detail-hero>img{filter:saturate(.85)}
+.detail-hero:after{content:"";position:absolute;inset:0;border:18px solid rgba(248,247,244,.12);pointer-events:none}
+.detail-title h1{max-width:900px;font-size:82px;text-wrap:balance}
+.detail-intro h2{font-size:43px;letter-spacing:-.025em}
+.public-specs>div:last-child div{padding:0 25px}
+.locked-section{box-shadow:0 24px 70px rgba(37,37,34,.12)}
+.purchase-modal{border:1px solid rgba(255,255,255,.2)}
+.document-page{box-shadow:0 30px 80px rgba(37,37,34,.22)}
+.page-header{background:linear-gradient(135deg,#EEEAE3,#F8F7F4)}
+
+@media(max-width:767px){
+  .hero{height:680px}
+  .hero-content{bottom:52px}
+  .hero-content h1{font-size:49px}
+  .hero-index{display:none}
+  .hero-caption{display:none}
+  .hero-kicker:before{display:none}
+  .stats{min-height:0}
+  .stats strong{font-size:34px}
+  .project-card-1 .image-wrap,.project-card-4 .image-wrap,.project-card-2 .image-wrap{height:400px}
+  .detail-hero:after{border-width:8px}
+  .detail-title h1{font-size:48px}
+  .detail-intro h2{font-size:32px}
+}
+
+/* Brand design system: consistent limestone, sage and terracotta palette */

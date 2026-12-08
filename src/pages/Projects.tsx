@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, SlidersHorizontal, MoveUpRight, X } from 'lucide-react'
+import { Icons } from '../components/icons'
 import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 
@@ -26,12 +26,12 @@ export default function Projects() {
       <header className="page-header"><span>Project Archive</span><h1>Explore Our Projects</h1><p>A collection of spaces, structures and developments brought to life through thoughtful planning and quality construction.</p></header>
       <div className="filter-bar">
         <div className="category-tabs">{categories.map(c=> <button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}>{c}</button>)}</div>
-        <button className="filter-toggle" onClick={()=>setFiltersOpen(true)}><SlidersHorizontal size={17}/> Filters</button>
+        <button className="filter-toggle" onClick={()=>setFiltersOpen(true)}><Icons.filters size={17}/> Filters</button>
       </div>
-      <div className="search-sort"><label><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, location or category"/></label><select value={sort} onChange={e=>setSort(e.target.value)}><option>Recently Completed</option><option>Oldest Projects</option><option>Most Popular</option></select></div>
-      {filtersOpen&&<div className="filter-drawer"><button className="drawer-close" onClick={()=>setFiltersOpen(false)}><X/></button><h3>Refine projects</h3><label>Location<select value={location} onChange={e=>setLocation(e.target.value)}><option>Any location</option>{[...new Set(projects.map(p=>p.city))].map(c=><option key={c}>{c}</option>)}</select></label><label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option>Any status</option><option>Completed</option><option>Under Construction</option></select></label></div>}
+      <div className="search-sort"><label><Icons.search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, location or category"/></label><select value={sort} onChange={e=>setSort(e.target.value)}><option>Recently Completed</option><option>Oldest Projects</option><option>Most Popular</option></select></div>
+      {filtersOpen&&<div className="filter-drawer"><button className="drawer-close" onClick={()=>setFiltersOpen(false)}><Icons.close/></button><h3>Refine projects</h3><label>Location<select value={location} onChange={e=>setLocation(e.target.value)}><option>Any location</option>{[...new Set(projects.map(p=>p.city))].map(c=><option key={c}>{c}</option>)}</select></label><label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option>Any status</option><option>Completed</option><option>Under Construction</option></select></label></div>}
       <div className="project-count"><span>{filtered.length} projects</span></div>
-      {filtered.length?<div className="project-grid">{filtered.slice(0,visible).map((p,i)=><motion.div layout key={p.id} className={`project-card project-card-${i%3}`}><Link to={`/projects/${p.slug}`}><div className="image-wrap"><img src={p.coverImage} alt={p.title}/><span className="card-arrow"><MoveUpRight size={18}/></span></div><div className="project-meta"><div><h3>{p.title}</h3><p>{p.location}</p></div><span>{p.category}<br/>{p.year} · {p.status}</span></div></Link></motion.div>)}</div>:<div className="empty-state"><h2>No projects found</h2><p>Try adjusting your filters or search term.</p><button className="button" onClick={()=>{setCategory('All Projects');setSearch('');setStatus('Any status');setLocation('Any location')}}>Clear filters</button></div>}
+      {filtered.length?<div className="project-grid">{filtered.slice(0,visible).map((p,i)=><motion.div layout key={p.id} className={`project-card project-card-${i%3}`}><Link to={`/projects/${p.slug}`}><div className="image-wrap"><img src={p.coverImage} alt={p.title}/><span className="card-arrow"><Icons.moveUpRight size={18}/></span></div><div className="project-meta"><div><h3>{p.title}</h3><p>{p.location}</p></div><span>{p.category}<br/>{p.year} · {p.status}</span></div></Link></motion.div>)}</div>:<div className="empty-state"><h2>No projects found</h2><p>Try adjusting your filters or search term.</p><button className="button" onClick={()=>{setCategory('All Projects');setSearch('');setStatus('Any status');setLocation('Any location')}}>Clear filters</button></div>}
       {visible<filtered.length&&<button className="load-more" onClick={()=>setVisible(v=>v+6)}>Load More Projects</button>}
     </div>
   )

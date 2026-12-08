@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, LockKeyhole, MoveUpRight } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { Icons } from '../components/icons'
 import { SectionHeading, reveal } from '../components/common'
 import { projects } from '../data/projects'
 import { categories } from '../data/categories'
@@ -20,7 +20,7 @@ export default function Home() {
           <span className="hero-kicker">Architecture. Construction. Legacy.</span>
           <h1>Building Spaces.<br/><em>Creating Legacies.</em></h1>
           <p>From thoughtful planning to exceptional execution, we transform visions into enduring spaces.</p>
-          <div className="hero-actions"><Link className="button light" to="/projects">Explore Our Projects <ArrowRight size={16}/></Link><Link className="button ghost-light" to="/contact">Start Your Project</Link></div>
+          <div className="hero-actions"><Link className="button light" to="/projects">Explore Our Projects <Icons.arrowRight size={16}/></Link><Link className="button ghost-light" to="/contact">Start Your Project</Link></div>
         </motion.div>
         <div className="hero-index"><span>Featured Residence</span><strong>01 / 12</strong></div>
         <div className="hero-caption"><span>Alwarpet, Chennai</span><p>Built 2025</p></div>
@@ -31,9 +31,9 @@ export default function Home() {
       <section className="section">
         <SectionHeading eyebrow="Selected Work" title="Built With Vision. Delivered With Precision." text="A selection of homes, workplaces and public spaces shaped through close collaboration." />
         <div className="featured-grid">
-          {featured.map((project, i) => <motion.div key={project.id} className={`featured-card featured-${i+1}`} {...reveal}><Link to={`/projects/${project.slug}`}><div className="image-wrap"><img src={project.coverImage} alt={project.title}/><span className="card-arrow"><MoveUpRight size={18}/></span></div><div className="project-meta"><div><h3>{project.title}</h3><p>{project.location}</p></div><span>{project.category} · {project.year}</span></div></Link></motion.div>)}
+          {featured.map((project, i) => <motion.div key={project.id} className={`featured-card featured-${i+1}`} {...reveal}><Link to={`/projects/${project.slug}`}><div className="image-wrap"><img src={project.coverImage} alt={project.title}/><span className="card-arrow"><Icons.moveUpRight size={18}/></span></div><div className="project-meta"><div><h3>{project.title}</h3><p>{project.location}</p></div><span>{project.category} · {project.year}</span></div></Link></motion.div>)}
         </div>
-        <Link className="text-link" to="/projects">View all projects <ArrowRight size={16}/></Link>
+        <Link className="text-link" to="/projects">View all projects <Icons.arrowRight size={16}/></Link>
       </section>
 
       <section className="section warm">
@@ -48,7 +48,7 @@ export default function Home() {
 
       <section className="section dark-section">
         <SectionHeading eyebrow="Our Expertise" title="From First Line to Final Finish."/>
-        <div className="services-list">{services.map((service,i)=><Link key={service.title} to="/services"><span>{String(i+1).padStart(2,'0')}</span><h3>{service.title}</h3><p>{service.description}</p><ArrowRight size={20}/></Link>)}</div>
+        <div className="services-list">{services.map((service,i)=><Link key={service.title} to="/services"><span>{String(i+1).padStart(2,'0')}</span><h3>{service.title}</h3><p>{service.description}</p><Icons.arrowRight size={20}/></Link>)}</div>
       </section>
 
       <section className="section split-section">
@@ -58,7 +58,7 @@ export default function Home() {
 
       <section className="section brochure-section">
         <div className="brochure-intro"><SectionHeading eyebrow="Premium Project Documentation" title="Go Beyond The Photographs." text="Explore the details behind our projects through comprehensive brochures featuring layouts, specifications, materials and construction insights."/><p className="pay-note">Each brochure is available for an independent one-time price.</p></div>
-        <div className="brochure-grid">{brochures.slice(0,3).map(b=>{const p=projects.find(x=>x.id===b.projectId);if(!p)return null;return <motion.div className="brochure-card" key={b.id} {...reveal}><div><img src={p.coverImage} alt={p.title}/><span><LockKeyhole size={16}/></span></div><h3>{b.title}</h3><p>{p.title}</p><div><strong>₹{b.price}</strong><Link to={`/projects/${p.slug}`}>View Brochure <ArrowRight size={15}/></Link></div></motion.div>})}</div>
+        <div className="brochure-grid">{brochures.slice(0,3).map(b=>{const p=projects.find(x=>x.id===b.projectId);if(!p)return null;return <motion.div className="brochure-card" key={b.id} {...reveal}><div><img src={p.coverImage} alt={p.title}/><span><Icons.lock size={16}/></span></div><h3>{b.title}</h3><p>{p.title}</p><div><strong>₹{b.price}</strong><Link to={`/projects/${p.slug}`}>View Brochure <Icons.arrowRight size={15}/></Link></div></motion.div>})}</div>
       </section>
 
       <section className="section testimonials">

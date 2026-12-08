@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, useContext, useState } from 'react'
+import { purchaseRepository } from '../services'
 
 interface PurchaseContextValue {
   purchases: string[]
@@ -10,18 +11,11 @@ const PurchaseContext = createContext<PurchaseContextValue | null>(null)
 
 export function PurchaseProvider({ children }: { children: ReactNode }) {
   const [purchases, setPurchases] = useState<string[]>(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem('buildcraft_demo_purchases') || '[]') as unknown
-      return Array.isArray(stored) ? stored.filter((item): item is string => typeof item === 'string') : []
-    } catch {
-      return []
-    }
+    return purchaseRepository.getPurchasedIds()
   })
 
   const purchaseBrochure = (id: string) => {
-    const next = [...new Set([...purchases, id])]
-    setPurchases(next)
-    localStorage.setItem('buildcraft_demo_purchases', JSON.stringify(next))
+    setPurchases(purchaseRepository.purchase(id))
   }
   const isPurchased = (id: string) => purchases.includes(id)
 
